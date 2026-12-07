@@ -1,0 +1,15 @@
+# Secrets / local settings
+.env
+.env.*
+*.secret
+secrets.json
+postman_environment.local.json
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,191 @@
+{
+  "info": {
+    "_postman_id": "8d92d9d2-8d55-4c2b-9e61-wolframqa001",
+    "name": "WolframAlpha QA - Full Results API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Учебные функциональные запросы. AppID задаётся локально в переменных окружения Postman; не публикуйте его."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.wolframalpha.com/v2/query"
+    },
+    {
+      "key": "appId",
+      "value": "YOUR_APP_ID"
+    },
+    {
+      "key": "input",
+      "value": "2+2"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Basic arithmetic (2+2)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}?appid={{appId}}&input=2%2B2&output=json&format=plaintext",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [
+            {
+              "key": "appid",
+              "value": "{{appId}}"
+            },
+            {
+              "key": "input",
+              "value": "2+2"
+            },
+            {
+              "key": "output",
+              "value": "json"
+            },
+            {
+              "key": "format",
+              "value": "plaintext"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('JSON response', function () { pm.response.to.be.json; });",
+              "pm.test('queryresult exists', function () { pm.expect(pm.response.json()).to.have.property('queryresult'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 - Integral query",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}?appid={{appId}}&input=integrate%20x%5E2%20dx&output=json&format=plaintext",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [
+            {
+              "key": "appid",
+              "value": "{{appId}}"
+            },
+            {
+              "key": "input",
+              "value": "integrate x^2 dx"
+            },
+            {
+              "key": "output",
+              "value": "json"
+            },
+            {
+              "key": "format",
+              "value": "plaintext"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('queryresult exists', function () { pm.expect(pm.response.json()).to.have.property('queryresult'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - Missing AppID negative check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}?input=2%2B2&output=json",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [
+            {
+              "key": "input",
+              "value": "2+2"
+            },
+            {
+              "key": "output",
+              "value": "json"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('No successful computation without AppID', function () {",
+              "  let success = false;",
+              "  try { success = !!pm.response.json().queryresult.success; } catch (e) {}",
+              "  pm.expect(success).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 - Invalid AppID negative check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}?appid=INVALID_APP_ID_FOR_TEST&input=2%2B2&output=json",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [
+            {
+              "key": "appid",
+              "value": "INVALID_APP_ID_FOR_TEST"
+            },
+            {
+              "key": "input",
+              "value": "2+2"
+            },
+            {
+              "key": "output",
+              "value": "json"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Invalid AppID is not successful', function () {",
+              "  let success = false;",
+              "  try { success = !!pm.response.json().queryresult.success; } catch (e) {}",
+              "  pm.expect(success).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
